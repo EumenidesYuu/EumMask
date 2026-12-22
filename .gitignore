@@ -1,0 +1,14 @@
+*.npz
+*.tmp
+*.log
+*.png
+*.jpg
+*.exe
+*.zip
+.env*
+.venv/
+__pycache__/
+dev/
+release/
+build/
+dist/
