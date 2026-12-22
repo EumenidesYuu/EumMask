@@ -10,7 +10,7 @@ class Mask:
         self.color = None
         self.state = None
         wc = g.WNDCLASS()
-        wc.lpszClassName = "ChatMaskLayer" + str(id(self))
+        wc.lpszClassName = "EumMaskLayer" + str(id(self))
         wc.hInstance = win32api.GetModuleHandle(None)
         wc.lpfnWndProc = self.proc
         self.atom = g.RegisterClass(wc)

@@ -68,7 +68,7 @@ def worker(tasks, results):
 class Panel:
     def __init__(self):
         self.root = r = tk.Tk()
-        r.title("ChatMask  ·  群聊遮罩")
+        r.title("EumMask  ·  群聊遮罩")
         r.resizable(False, False)
         r.configure(bg="#f4f6f7")
         self.mask = Mask()
@@ -94,7 +94,7 @@ class Panel:
         def label(text="", **kw):
             return tk.Label(r, text=text, bg="#f4f6f7", anchor="w", **kw)
 
-        label("ChatMask", font=("Segoe UI", 19, "bold"), fg="#154638").pack(
+        label("EumMask", font=("Segoe UI", 19, "bold"), fg="#154638").pack(
             fill="x", padx=24, pady=(15, 0)
         )
         label(
@@ -143,9 +143,9 @@ class Panel:
             return lambda icon, entry: self.commands.put(name)
 
         self.tray = pystray.Icon(
-            "ChatMask",
+            "EumMask",
             icon,
-            "ChatMask",
+            "EumMask",
             pystray.Menu(
                 item("控制面板", action("open"), default=True),
                 item("启用", action("enable")),
@@ -218,7 +218,7 @@ class Panel:
         if self.editor:
             self.editor.destroy()
             self.editor = None
-        self.tray.title = "ChatMask · 已暂停"
+        self.tray.title = "EumMask · 已暂停"
 
     def enable(self):
         self.pause()
@@ -229,7 +229,7 @@ class Panel:
             return
         self.enabled = True
         self.status.set("已启用 · 等待微信窗口")
-        self.tray.title = "ChatMask · 已启用"
+        self.tray.title = "EumMask · 已启用"
         self.hide()
 
     def erase(self):
@@ -334,11 +334,11 @@ class Panel:
                     return self.quit()
                 getattr(self, name)()
             self.update()
-            caption = "ChatMask · " + self.status.get()
+            caption = "EumMask · " + self.status.get()
             if self.root.title() != caption:
                 self.root.title(caption)
             if self.enabled:
-                title="ChatMask · "+self.status.get()
+                title="EumMask · "+self.status.get()
                 if self.tray.title != title:
                     self.tray.title = title
         except Exception:
@@ -438,7 +438,7 @@ if __name__=="__main__" and "--self-test" in sys.argv:
     p.root.mainloop()
     sys.exit(3)
 if __name__ == "__main__":
-    wakeup = win32event.CreateEvent(None, False, False, r"Local\ChatMaskVisualEnable")
+    wakeup = win32event.CreateEvent(None, False, False, r"Local\EumMaskVisualEnable")
     if win32api.GetLastError() == 183:
         win32event.SetEvent(wakeup)
     else:
